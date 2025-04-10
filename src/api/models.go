@@ -28,6 +28,15 @@ type CopilotMetrics struct {
 	TotalEngagedUsers         int                   `json:"total_engaged_users"`
 	CopilotDotcomPullRequests PullRequestMetrics    `json:"copilot_dotcom_pull_requests"`
 	CopilotIDECodeCompletions CodeCompletionMetrics `json:"copilot_ide_code_completions"`
+
+	// Usage data fields that were previously in a separate model
+	// TotalSuggestionsCount int `json:"total_suggestions_count,omitempty"`
+	// TotalAcceptancesCount int `json:"total_acceptances_count,omitempty"`
+	// TotalLinesSuggested   int `json:"total_lines_suggested,omitempty"`
+	// TotalLinesAccepted    int `json:"total_lines_accepted,omitempty"`
+	// TotalChatAcceptances  int `json:"total_chat_acceptances,omitempty"`
+	// TotalChatTurns        int `json:"total_chat_turns,omitempty"`
+	// TotalActiveChatUsers  int `json:"total_active_chat_users,omitempty"`
 }
 
 type IDEChatMetrics struct {
@@ -79,18 +88,6 @@ type CodeCompletionMetrics struct {
 	Editors           []EditorMetrics   `json:"editors"`
 	Languages         []LanguageMetrics `json:"languages"`
 	TotalEngagedUsers int               `json:"total_engaged_users"`
-}
-
-type CopilotUsage struct {
-	Day                   string `json:"day"`
-	TotalSuggestionsCount int    `json:"total_suggestions_count"`
-	TotalAcceptancesCount int    `json:"total_acceptances_count"`
-	TotalLinesSuggested   int    `json:"total_lines_suggested"`
-	TotalLinesAccepted    int    `json:"total_lines_accepted"`
-	TotalActiveUsers      int    `json:"total_active_users"`
-	TotalChatAcceptances  int    `json:"total_chat_acceptances"`
-	TotalChatTurns        int    `json:"total_chat_turns"`
-	TotalActiveChatUsers  int    `json:"total_active_chat_users"`
 }
 
 type Insight struct {
